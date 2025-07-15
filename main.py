@@ -1,10 +1,11 @@
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from pydantic import BaseModel
-#test
+
+from app.models.models import User
+
+
 app = FastAPI()
 
-nums = {}
-@app.post("/calculate/{Sum}")
-async def root(num1: int, num2: int):
-    return {f"result: {num1 + num2}"}
+
+@app.post("/user")
+async def create_user(user: User):
+    return {"username": user.username, "age": user.age, "is_adult": user.age >= 18}
